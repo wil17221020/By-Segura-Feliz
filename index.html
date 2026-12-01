@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>By Segura Feliz Perfumes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lujo sereno, pocas palabras, mucho aire.
+   IDEA: la vitrina iluminada de una perfumería fina, cristal negro y oro.
+   PICTURE: el emblema con corona y humo, en un halo dorado que respira.
+   COLOUR and TYPE: negro profundo, oro cálido, marfil; Cormorant + Great Vibes + Montserrat como el logo.
+   LAYOUT: cabecera fija, vitrina, catálogo con filtros, pedido por WhatsApp, pie. */
+:root{color-scheme:dark;--bg:#070605;--bg2:#0f0d0a;--card:#13110d;--line:#3a2f1c;--gold:#d4a853;--gold2:#f3d58a;--gold3:#9c7430;--ink:#f4ead6;--mute:#b3a487}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.goldtx{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(48px,7vw,96px) 0}
+.rule{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--gold);font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";height:1px;width:clamp(30px,8vw,90px);background:linear-gradient(90deg,transparent,var(--gold))}
+.rule::after{transform:scaleX(-1)}
+h2{font:600 clamp(34px,5vw,50px)/1.05 "Cormorant Garamond",serif;margin:.3em 0 .2em;text-align:center;text-wrap:balance}
+.sub{text-align:center;color:var(--mute);max-width:60ch;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));color:#1a1206;font-weight:600;letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px -8px rgba(212,168,83,.6)}
+.btn.ghost{background:transparent;color:var(--gold2)}
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(7,6,5,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:52px;width:auto}
+.brand b{font:600 24px/1 "Cormorant Garamond",serif}
+nav{display:flex;gap:26px;margin-left:auto;font-size:14px;letter-spacing:.06em}
+nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold2)}
+.cartbtn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);cursor:pointer;display:grid;place-items:center}
+.cartbtn svg{width:22px;height:22px;stroke:var(--gold2)}
+.count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1a1206;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
+.count:empty{display:none}
+/* hero */
+.hero{position:relative;background:radial-gradient(ellipse 60% 70% at 70% 45%,rgba(212,168,83,.16),transparent 65%),var(--bg);overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(36px,6vw,80px) 0}
+.hero h1{font:600 clamp(44px,6.4vw,78px)/1 "Cormorant Garamond",serif;margin:0}
+.hero .script{font-size:clamp(34px,4.4vw,52px);color:var(--gold2);display:block;margin:.15em 0 .3em}
+.hero p{color:var(--mute);max-width:44ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.emb{position:relative;aspect-ratio:700/796;max-height:560px;margin-inline:auto}
+.emb img{width:100%;height:100%;object-fit:contain;border-radius:50%;mask-image:radial-gradient(circle at 50% 50%,#000 64%,transparent 72%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 64%,transparent 72%)}
+.emb::before{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:0 0 90px 10px rgba(212,168,83,.25);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 130px 24px rgba(212,168,83,.38)}}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.perks div{padding:20px 16px;text-align:center;font-size:14px;color:var(--mute)}
+.perks b{display:block;color:var(--gold2);font:600 20px/1.2 "Cormorant Garamond",serif}
+.perks div+div{border-left:1px solid var(--line)}
+/* catalog */
+.tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:34px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{border-color:var(--gold);color:#1a1206;background:var(--gold)}
+.field{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:16px}
+.tools .field{flex:1 1 220px;max-width:320px}
+select.field{flex:0 0 auto;max-width:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold3)}
+.ph{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#000;cursor:pointer;border:0;padding:0;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;left:12px;background:rgba(7,6,5,.8);border:1px solid var(--gold3);color:var(--gold2);font-size:12px;padding:4px 10px;border-radius:999px}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.house{font-size:13px;color:var(--gold);letter-spacing:.08em}
+.cb h3{font:600 24px/1.1 "Cormorant Garamond",serif;margin:0}
+.notes{font-size:14px;color:var(--mute);margin:0;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.price{font:600 22px/1 "Cormorant Garamond",serif;color:var(--gold2);white-space:nowrap}
+.price small{font:500 12px Montserrat,sans-serif;color:var(--mute);margin-left:4px}
+.add{min-height:44px;padding:0 16px;font-size:14px}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.demo{text-align:center;font-size:13px;color:var(--mute);margin-top:22px}
+/* about */
+.about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
+.agrid div{border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+.agrid h3{font:600 24px/1.1 "Cormorant Garamond",serif;color:var(--gold2);margin:12px 0 6px}
+.agrid p{margin:0;color:var(--mute);font-size:15px}
+.agrid svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.4}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:50;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h3{font:600 28px/1 "Cormorant Garamond",serif;margin:0}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font-size:22px;color:var(--gold2)}
+.items{flex:1;overflow:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:76px;object-fit:cover;border-radius:10px}
+.it b{font:600 19px/1.1 "Cormorant Garamond",serif;display:block}
+.it span{font-size:13px;color:var(--mute)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:6px;width:max-content}
+.qty button{width:34px;height:34px;border:0;background:none;color:var(--gold2);cursor:pointer;font-size:18px}
+.qty output{min-width:22px;text-align:center;font-size:14px}
+.lp{text-align:right;white-space:nowrap;font-weight:600;color:var(--gold2)}
+.rm{display:block;margin-left:auto;margin-top:6px;border:0;background:none;color:var(--mute);font-size:12px;cursor:pointer;text-decoration:underline;min-height:28px}
+.df{max-height:62vh;overflow:auto;padding:18px 22px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font:600 24px/1 "Cormorant Garamond",serif}
+.tot span:last-child{color:var(--gold2)}
+.df small{color:var(--mute);font-size:13px}
+form.co{display:grid;gap:10px}
+form.co label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+form.co .field{border-radius:12px;width:100%}
+form.co textarea.field{padding:10px 14px;min-height:70px;resize:vertical}
+.err{color:#ff9b8a;font-size:13px;min-height:1em}
+/* modal */
+dialog{border:1px solid var(--gold3);border-radius:22px;background:var(--bg2);color:var(--ink);padding:0;width:min(860px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.mg img{width:100%;height:100%;max-height:560px;object-fit:cover}
+.mb{padding:28px;display:flex;flex-direction:column;gap:12px;position:relative}
+.mb h3{font:600 38px/1.05 "Cormorant Garamond",serif;margin:0}
+.mb .x{position:absolute;top:14px;right:14px}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}
+dt{color:var(--gold)}dd{margin:0;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--gold);color:#1a1206;padding:12px 22px;border-radius:999px;font-weight:600;z-index:60;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* footer */
+footer{padding:48px 0 30px;text-align:center}
+footer img{width:150px;margin:0 auto 10px;border-radius:50%}
+footer .script{font-size:32px;color:var(--gold2)}
+footer p{color:var(--mute);font-size:14px;margin:6px 0}
+.social{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.social a{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--gold2)}
+@media(max-width:860px){nav{display:none}.cartbtn{margin-left:auto}.agrid{grid-template-columns:1fr}}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta{justify-content:center}.emb{max-height:380px;order:-1}.mg{grid-template-columns:1fr}.mg img{max-height:320px}}
+@media(max-width:600px){.perks{grid-template-columns:1fr}.perks div+div{border-left:0;border-top:1px solid var(--line)}.brand b{font-size:20px}.tools .field{max-width:none}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.cb{padding:12px}.cb h3{font-size:20px}.notes{display:none}.row{flex-direction:column;align-items:stretch}.add{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#inicio"><img src="img/mark.jpg" alt="Emblema SF"><b class="goldtx">By Segura Feliz</b></a>
+    <nav><a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+    <button class="cartbtn" id="openCart" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="count" id="count"></span></button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="wrap hgrid">
+    <div>
+      <div class="rule" style="justify-content:flex-start">Perfumes</div>
+      <h1 class="goldtx">Fragancias que dejan huella</h1>
+      <span class="script">Tu esencia, tu sello.</span>
+      <p>Perfumes originales de diseñador y la mejor perfumería árabe, seleccionados uno a uno. Pide en línea y te lo llevamos.</p>
+      <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><button class="btn ghost" id="heroCart">Mi pedido</button></div>
+    </div>
+    <div class="emb"><img src="img/logo.jpg" alt="Logo By Segura Feliz Perfumes"></div>
+  </div>
+  <div class="perks">
+    <div><b>100% originales</b>Garantía en cada frasco</div>
+    <div><b>Envíos a todo el país</b>Entrega rápida y segura</div>
+    <div><b>Pedido por WhatsApp</b>Atención personalizada</div>
+  </div>
+</section>
+
+<section class="band" id="catalogo">
+  <div class="wrap">
+    <div class="rule">Colección</div>
+    <h2 class="goldtx">Nuestro catálogo</h2>
+    <p class="sub">Encuentra tu firma olfativa: frescas, dulces, amaderadas y orientales.</p>
+    <div class="tools">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar"></div>
+      <input class="field" id="q" type="search" placeholder="Buscar perfume o nota…" aria-label="Buscar">
+      <select class="field" id="sort" aria-label="Ordenar">
+        <option value="def">Destacados</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="demo">Precios de muestra en pesos dominicanos (RD$); ajústalos a tus precios reales.</p>
+  </div>
+</section>
+
+<section class="band about" id="nosotros">
+  <div class="wrap">
+    <div class="rule">Nosotros</div>
+    <h2 class="goldtx">Elegancia en cada gota</h2>
+    <p class="sub">En By Segura Feliz creemos que un perfume es tu firma: lo primero que recuerdan de ti y lo último que olvidan.</p>
+    <div class="agrid">
+      <div><svg viewBox="0 0 40 40"><path d="M8 28 6 12l8 6 6-10 6 10 8-6-2 16Z"/><path d="M8 32h24"/></svg><h3>Selección premium</h3><p>Solo fragancias auténticas de casas reconocidas.</p></div>
+      <div><svg viewBox="0 0 40 40"><rect x="12" y="14" width="16" height="20" rx="3"/><path d="M16 14v-4h8v4M20 6v4"/></svg><h3>Asesoría personal</h3><p>Te ayudamos a elegir según tu estilo y la ocasión.</p></div>
+      <div><svg viewBox="0 0 40 40"><path d="M4 12h20v14H4zM24 17h7l5 5v4H24z"/><circle cx="11" cy="29" r="3"/><circle cx="29" cy="29" r="3"/></svg><h3>Entrega segura</h3><p>Empaque cuidado para que llegue perfecto.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="">
+    <div class="script">Tu esencia, tu sello.</div>
+    <div class="social"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a id="waLink" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
+    <p>Pedidos y consultas por WhatsApp e Instagram.</p>
+    <p>© 2026 By Segura Feliz Perfumes</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+  <div class="dh"><h3 class="goldtx">Tu pedido</h3><button class="x" id="closeCart" aria-label="Cerrar">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="df"></div>
+</aside>
+
+<dialog id="dlg"><div class="mg" id="mg"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const WHATSAPP = ''; // Número de la tienda con código de país, ej: '18095551234'
+const P = [
+ {id:'sauvage',name:'Sauvage',house:'Dior',img:'sauvage',conc:'Eau de Parfum',ml:100,price:8900,gen:'Hombre',type:'Diseñador',fam:'Aromática fresca',notes:'Bergamota, lavanda, ambroxan, vainilla',tag:'Más vendido'},
+ {id:'swyi',name:'Stronger With You Intensely',house:'Emporio Armani',img:'stronger',conc:'Eau de Parfum',ml:100,price:7500,gen:'Hombre',type:'Diseñador',fam:'Ámbar especiado',notes:'Pimienta rosa, canela, toffee, vainilla, ámbar',tag:'Favorito'},
+ {id:'eros',name:'Eros',house:'Versace',img:'eros',conc:'Eau de Toilette',ml:100,price:5900,gen:'Hombre',type:'Diseñador',fam:'Fougère dulce',notes:'Menta, manzana verde, haba tonka, vainilla'},
+ {id:'amber',name:'Amber Oud Gold Edition',house:'Al Haramain',img:'amberoud',conc:'Eau de Parfum',ml:100,price:4500,gen:'Unisex',type:'Árabe',fam:'Ámbar dulce',notes:'Bergamota, notas frutales, ámbar, almizcle',tag:'Proyección'},
+ {id:'khamrah',name:'Khamrah',house:'Lattafa',img:'khamrah',conc:'Eau de Parfum',ml:100,price:2900,gen:'Unisex',type:'Árabe',fam:'Oriental especiado',notes:'Canela, dátiles, praliné, vainilla',tag:'Tendencia'},
+ {id:'9pm',name:'9pm',house:'Afnan',img:'9pm',conc:'Eau de Parfum',ml:100,price:2800,gen:'Hombre',type:'Árabe',fam:'Ámbar vainilla',notes:'Manzana, canela, lavanda, vainilla, ámbar'},
+ {id:'9pmno',name:'9pm Night Out',house:'Afnan',img:'9pm-nightout',conc:'Extrait de Parfum',ml:100,price:3200,gen:'Hombre',type:'Árabe',fam:'Oriental intenso',notes:'La versión nocturna y más concentrada de 9pm',tag:'Nuevo'}
+];
+const F = ['Todos','Hombre','Unisex','Diseñador','Árabe'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => 'RD$ ' + n.toLocaleString('es-DO');
+let filt = 'Todos', cart = {};
+try { cart = JSON.parse(localStorage.getItem('sf-cart') || '{}') || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('sf-cart', JSON.stringify(cart)); } catch (e) {} };
+const byId = id => P.find(p => p.id === id);
+if (WHATSAPP) $('#waLink').href = 'https://wa.me/' + WHATSAPP;
+
+$('#chips').innerHTML = F.map(f => `<button class="chip" data-f="${f}" aria-pressed="${f === filt}">${f}</button>`).join('');
+
+function render() {
+  const q = $('#q').value.trim().toLowerCase();
+  let list = P.filter(p => (filt === 'Todos' || p.gen === filt || p.type === filt) &&
+    (!q || (p.name + ' ' + p.house + ' ' + p.notes + ' ' + p.fam).toLowerCase().includes(q)));
+  const s = $('#sort').value;
+  if (s === 'asc') list.sort((a, b) => a.price - b.price);
+  if (s === 'desc') list.sort((a, b) => b.price - a.price);
+  $('#grid').innerHTML = list.length ? list.map(p => `
+    <article class="card">
+      <button class="ph" data-view="${p.id}" aria-label="Ver ${esc(p.name)}"><img src="img/${p.img}.jpg" alt="${esc(p.house + ' ' + p.name)}" loading="lazy">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}</button>
+      <div class="cb">
+        <div class="house">${esc(p.house)} · ${p.gen}</div>
+        <h3>${esc(p.name)}</h3>
+        <p class="notes">${esc(p.notes)}</p>
+        <div class="row"><span class="price">${fmt(p.price)}<small>${p.ml} ml</small></span><button class="btn add" data-add="${p.id}">Añadir</button></div>
+      </div>
+    </article>`).join('') : '<p class="empty">No encontramos perfumes con esa búsqueda.</p>';
+}
+
+function view(id) {
+  const p = byId(id);
+  $('#mg').innerHTML = `<img src="img/${p.img}.jpg" alt="${esc(p.house + ' ' + p.name)}">
+    <div class="mb"><button class="x" data-close aria-label="Cerrar">×</button>
+      <div class="house">${esc(p.house)}</div><h3 class="goldtx">${esc(p.name)}</h3>
+      <dl><dt>Concentración</dt><dd>${p.conc}</dd><dt>Tamaño</dt><dd>${p.ml} ml</dd><dt>Para</dt><dd>${p.gen}</dd><dt>Familia</dt><dd>${p.fam}</dd><dt>Notas</dt><dd>${esc(p.notes)}</dd></dl>
+      <div class="price" style="font-size:32px;margin-top:8px">${fmt(p.price)}</div>
+      <button class="btn" data-add="${p.id}" data-close>Añadir al pedido</button>
+    </div>`;
+  $('#dlg').showModal();
+}
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+
+function add(id) { cart[id] = (cart[id] || 0) + 1; save(); drawCart(); toast(byId(id).name + ' añadido'); }
+
+function total() { return Object.entries(cart).reduce((s, [id, q]) => s + (byId(id) ? byId(id).price * q : 0), 0); }
+
+function drawCart() {
+  const ids = Object.keys(cart).filter(id => byId(id) && cart[id] > 0);
+  const n = ids.reduce((s, id) => s + cart[id], 0);
+  $('#count').textContent = n || '';
+  $('#items').innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
+    <div class="it"><img src="img/${p.img}.jpg" alt="">
+      <div><b>${esc(p.name)}</b><span>${esc(p.house)} · ${fmt(p.price)}</span>
+        <div class="qty"><button data-dec="${id}" aria-label="Menos">−</button><output>${cart[id]}</output><button data-inc="${id}" aria-label="Más">+</button></div></div>
+      <div><div class="lp">${fmt(p.price * cart[id])}</div><button class="rm" data-rm="${id}">Quitar</button></div>
+    </div>`; }).join('') : '<p class="empty">Tu pedido está vacío.<br>Explora el catálogo y encuentra tu esencia.</p>';
+  $('#df').innerHTML = ids.length ? `
+    <div class="tot"><span>Total</span><span>${fmt(total())}</span></div>
+    <small>El envío se coordina al confirmar tu pedido.</small>
+    <form class="co" id="co" novalidate>
+      <label>Nombre<input class="field" name="n" autocomplete="name" required></label>
+      <label>Dirección o sector<input class="field" name="d" autocomplete="street-address" required></label>
+      <label>Forma de pago<select class="field" name="p"><option>Transferencia</option><option>Efectivo contra entrega</option><option>Tarjeta</option></select></label>
+      <label>Nota (opcional)<textarea class="field" name="m"></textarea></label>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit">Enviar pedido por WhatsApp</button>
+    </form>` : '<a class="btn" href="#catalogo" data-shut>Ver catálogo</a>';
+}
+
+function checkout(f) {
+  const d = Object.fromEntries(new FormData(f));
+  if (!d.n.trim() || !d.d.trim()) { $('#err').textContent = 'Escribe tu nombre y dirección para continuar.'; return; }
+  const lines = Object.keys(cart).filter(id => byId(id) && cart[id] > 0).map(id => `• ${cart[id]} x ${byId(id).house} ${byId(id).name} (${fmt(byId(id).price * cart[id])})`);
+  const msg = `Hola By Segura Feliz, quiero hacer este pedido:\n\n${lines.join('\n')}\n\nTotal: ${fmt(total())}\n\nNombre: ${d.n}\nDirección: ${d.d}\nPago: ${d.p}${d.m.trim() ? '\nNota: ' + d.m : ''}`;
+  const url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg);
+  const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  $('#err').textContent = 'Se abrió WhatsApp con tu pedido. Envíalo allí para confirmarlo.';
+}
+
+function openCart(on) { $('#drawer').classList.toggle('on', on); $('#scrim').classList.toggle('on', on); $('#drawer').setAttribute('aria-hidden', !on); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  if (t.dataset.f) { filt = t.dataset.f; document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.f === filt)); render(); }
+  if (t.dataset.view) view(t.dataset.view);
+  if (t.dataset.add) add(t.dataset.add);
+  if ('close' in t.dataset) $('#dlg').close();
+  if (t.dataset.inc) { cart[t.dataset.inc]++; save(); drawCart(); }
+  if (t.dataset.dec) { cart[t.dataset.dec]--; if (cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; save(); drawCart(); }
+  if (t.dataset.rm) { delete cart[t.dataset.rm]; save(); drawCart(); }
+  if ('shut' in t.dataset) openCart(false);
+});
+document.addEventListener('submit', e => { if (e.target.id === 'co') { e.preventDefault(); checkout(e.target); } });
+$('#openCart').onclick = () => openCart(true);
+$('#heroCart').onclick = () => openCart(true);
+$('#closeCart').onclick = () => openCart(false);
+$('#scrim').onclick = () => openCart(false);
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') $('#dlg').close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+$('#q').oninput = render;
+$('#sort').onchange = render;
+render(); drawCart();
+}
+</script>
+</body>
+</html>
