@@ -7,11 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: lujo sereno, pocas palabras, mucho aire.
-   IDEA: la vitrina iluminada de una perfumería fina, cristal negro y oro.
-   PICTURE: el emblema con corona y humo, en un halo dorado que respira.
-   COLOUR and TYPE: negro profundo, oro cálido, marfil; Cormorant + Great Vibes + Montserrat como el logo.
-   LAYOUT: cabecera fija, vitrina, catálogo con filtros, pedido por WhatsApp, pie. */
 :root{color-scheme:dark;--bg:#070605;--bg2:#0f0d0a;--card:#13110d;--line:#3a2f1c;--gold:#d4a853;--gold2:#f3d58a;--gold3:#9c7430;--ink:#f4ead6;--mute:#b3a487}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -33,7 +28,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,var(--gold3));color:#1a1206;font-weight:600;letter-spacing:.04em;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 8px 28px -8px rgba(212,168,83,.6)}
 .btn.ghost{background:transparent;color:var(--gold2)}
-/* header */
 header{position:sticky;top:0;z-index:30;background:rgba(7,6,5,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:18px;height:72px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -45,7 +39,6 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold2)}
 .cartbtn svg{width:22px;height:22px;stroke:var(--gold2)}
 .count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#1a1206;font-size:12px;font-weight:600;display:grid;place-items:center;padding:0 5px}
 .count:empty{display:none}
-/* hero */
 .hero{position:relative;background:radial-gradient(ellipse 60% 70% at 70% 45%,rgba(212,168,83,.16),transparent 65%),var(--bg);overflow:hidden}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(36px,6vw,80px) 0}
 .hero h1{font:600 clamp(44px,6.4vw,78px)/1 "Cormorant Garamond",serif;margin:0}
@@ -60,7 +53,6 @@ nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--gold2)}
 .perks div{padding:20px 16px;text-align:center;font-size:14px;color:var(--mute)}
 .perks b{display:block;color:var(--gold2);font:600 20px/1.2 "Cormorant Garamond",serif}
 .perks div+div{border-left:1px solid var(--line)}
-/* catalog */
 .tools{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:34px 0 26px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;font-size:14px}
@@ -85,14 +77,12 @@ select.field{flex:0 0 auto;max-width:none}
 .add{min-height:44px;padding:0 16px;font-size:14px}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 .demo{text-align:center;font-size:13px;color:var(--mute);margin-top:22px}
-/* about */
 .about{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}
 .agrid div{border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
 .agrid h3{font:600 24px/1.1 "Cormorant Garamond",serif;color:var(--gold2);margin:12px 0 6px}
 .agrid p{margin:0;color:var(--mute);font-size:15px}
 .agrid svg{width:40px;height:40px;stroke:var(--gold);fill:none;stroke-width:1.4}
-/* drawer */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--line);z-index:50;transform:translateX(100%);transition:transform .35s;display:flex;flex-direction:column}
@@ -119,7 +109,6 @@ form.co label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 form.co .field{border-radius:12px;width:100%}
 form.co textarea.field{padding:10px 14px;min-height:70px;resize:vertical}
 .err{color:#ff9b8a;font-size:13px;min-height:1em}
-/* modal */
 dialog{border:1px solid var(--gold3);border-radius:22px;background:var(--bg2);color:var(--ink);padding:0;width:min(860px,94vw);max-height:92vh}
 dialog::backdrop{background:rgba(0,0,0,.7)}
 .mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
@@ -131,7 +120,6 @@ dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;mar
 dt{color:var(--gold)}dd{margin:0;color:var(--mute)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--gold);color:#1a1206;padding:12px 22px;border-radius:999px;font-weight:600;z-index:60;transition:.3s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-/* footer */
 footer{padding:48px 0 30px;text-align:center}
 footer img{width:150px;margin:0 auto 10px;border-radius:50%}
 footer .script{font-size:32px;color:var(--gold2)}
@@ -254,7 +242,7 @@ function render() {
   if (s === 'desc') list.sort((a, b) => b.price - a.price);
   $('#grid').innerHTML = list.length ? list.map(p => `
     <article class="card">
-      <button class="ph" data-view="${p.id}" aria-label="Ver ${esc(p.name)}"><img src="img/${p.img}.jpg" alt="${esc(p.house + ' ' + p.name)}" loading="lazy">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}</button>
+      <button class="ph" data-view="${p.id}" aria-label="Ver ${esc(p.name)}"><img src="${p.img}.jpg" alt="${esc(p.house + ' ' + p.name)}" loading="lazy">${p.tag ? `<span class="tag">${p.tag}</span>` : ''}</button>
       <div class="cb">
         <div class="house">${esc(p.house)} · ${p.gen}</div>
         <h3>${esc(p.name)}</h3>
@@ -266,7 +254,7 @@ function render() {
 
 function view(id) {
   const p = byId(id);
-  $('#mg').innerHTML = `<img src="img/${p.img}.jpg" alt="${esc(p.house + ' ' + p.name)}">
+  $('#mg').innerHTML = `<img src="${p.img}.jpg" alt="${esc(p.house + ' ' + p.name)}">
     <div class="mb"><button class="x" data-close aria-label="Cerrar">×</button>
       <div class="house">${esc(p.house)}</div><h3 class="goldtx">${esc(p.name)}</h3>
       <dl><dt>Concentración</dt><dd>${p.conc}</dd><dt>Tamaño</dt><dd>${p.ml} ml</dd><dt>Para</dt><dd>${p.gen}</dd><dt>Familia</dt><dd>${p.fam}</dd><dt>Notas</dt><dd>${esc(p.notes)}</dd></dl>
@@ -287,7 +275,7 @@ function drawCart() {
   const n = ids.reduce((s, id) => s + cart[id], 0);
   $('#count').textContent = n || '';
   $('#items').innerHTML = ids.length ? ids.map(id => { const p = byId(id); return `
-    <div class="it"><img src="img/${p.img}.jpg" alt="">
+    <div class="it"><img src="${p.img}.jpg" alt="">
       <div><b>${esc(p.name)}</b><span>${esc(p.house)} · ${fmt(p.price)}</span>
         <div class="qty"><button data-dec="${id}" aria-label="Menos">−</button><output>${cart[id]}</output><button data-inc="${id}" aria-label="Más">+</button></div></div>
       <div><div class="lp">${fmt(p.price * cart[id])}</div><button class="rm" data-rm="${id}">Quitar</button></div>
